@@ -41,7 +41,9 @@
 				<key>CFBundleURLSchemes</key>
 				<array>
 					<string>com.googleusercontent.apps.218564066910-mr1fkfq99av90i52n8vlnljrnj8pime3</string>
-				</array>
+				
+                    <string>app-1-218564066910-ios-7a12341af9d7926e0f7ecf</string>
+                </array>
 			</dict>
 		</array>
 		<key>CFBundlePackageType</key>
@@ -96,5 +98,7 @@
 		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
-	</dict>
+        <key>UIBackgroundModes</key>
+        <array><string>remote-notification</string></array>
+    </dict>
 </plist>

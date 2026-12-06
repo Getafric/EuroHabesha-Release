@@ -53,7 +53,7 @@ workflows:
         certificates:
           - eurohabesha-distribution-2026
         provisioning_profiles:
-          - eurohabesha-appstore-apple-apns-2026
+          - eurohabesha-appstore-final-2026
 
     integrations:
       app_store_connect: codemagic-eurohabesha-new-2

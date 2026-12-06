@@ -5,13 +5,26 @@ workflows:
     instance_type: mac_mini_m2
 
     environment:
-      flutter: stable
+      flutter: v3.47.9
       java: 17
 
     scripts:
       - name: Set up local.properties
         script: |
           echo "flutter.sdk=$FLUTTER_ROOT" > android/local.properties
+
+      - name: Configure Flutter to use Java 17
+        script: |
+          set -e
+          : "${JAVA_HOME:?JAVA_HOME absent dans Codemagic}"
+          "$JAVA_HOME/bin/java" -version
+          if ! "$JAVA_HOME/bin/java" -XshowSettings:properties -version 2>&1 | grep -Eq 'java\.specification\.version = 17$'; then
+            echo "JAVA_HOME ne pointe pas vers un JDK 17."
+            exit 1
+          fi
+          flutter config --jdk-dir="$JAVA_HOME"
+          flutter --version
+          flutter doctor -v
 
       - name: Flutter dependencies
         script: |
@@ -20,12 +33,12 @@ workflows:
       - name: Build Android App Bundle (AAB)
         script: |
           UNIQUE_BUILD_NUMBER=$(date +%s)
-          flutter build appbundle --release --build-name="3.2.3" --build-number=$UNIQUE_BUILD_NUMBER
+          flutter build appbundle --release --build-name="3.2.3" --build-number="$UNIQUE_BUILD_NUMBER"
 
       - name: Build Android APK
         script: |
           UNIQUE_BUILD_NUMBER=$(date +%s)
-          flutter build apk --release --build-name="3.2.3" --build-number=$UNIQUE_BUILD_NUMBER
+          flutter build apk --release --build-name="3.2.3" --build-number="$UNIQUE_BUILD_NUMBER"
 
     artifacts:
       - build/app/outputs/bundle/release/*.aab
